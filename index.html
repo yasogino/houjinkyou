@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AXD｜AI変革診断 for 司法書士法人</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;700&display=swap');
+
+:root {
+  --navy: #0a1628;
+  --navy-mid: #132244;
+  --navy-light: #1e3463;
+  --orange: #e8621a;
+  --orange-light: #f07a35;
+  --orange-pale: #fdf0e8;
+  --cream: #faf8f5;
+  --text: #1a1a2e;
+  --text-muted: #6b7280;
+  --border: #e2ddd8;
+  --white: #ffffff;
+  --danger: #dc2626;
+  --warning: #d97706;
+  --safe: #059669;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Noto Serif JP', serif;
+  background: var(--cream);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── HEADER ─── */
+.header {
+  background: var(--navy);
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -10%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(232,98,26,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.header-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 56px 32px 48px;
+}
+
+.header-badge {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: var(--orange);
+  border: 1px solid rgba(232,98,26,0.4);
+  padding: 4px 12px;
+  margin-bottom: 24px;
+  text-transform: uppercase;
+}
+
+.header h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(32px, 5vw, 52px);
+  color: var(--white);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+}
+
+.header h1 span {
+  color: var(--orange);
+}
+
+.header-sub {
+  font-size: 14px;
+  color: rgba(255,255,255,0.55);
+  letter-spacing: 0.05em;
+  margin-bottom: 28px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.header-desc {
+  font-size: 15px;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.85;
+  max-width: 560px;
+  font-weight: 400;
+}
+
+/* ─── DATA STRIP ─── */
+.data-strip {
+  background: var(--navy-mid);
+  border-top: 1px solid rgba(255,255,255,0.08);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.data-strip-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 20px 32px;
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.data-item {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.data-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 26px;
+  color: var(--orange);
+}
+
+.data-label {
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ─── MAIN ─── */
+.main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 48px 32px 80px;
+}
+
+/* ─── PROGRESS ─── */
+.progress-bar {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 40px;
+}
+
+.progress-step {
+  height: 3px;
+  flex: 1;
+  background: var(--border);
+  border-radius: 2px;
+  transition: background 0.4s ease;
+}
+
+.progress-step.active { background: var(--orange); }
+.progress-step.done { background: var(--navy); }
+
+/* ─── SECTION ─── */
+.section {
+  display: none;
+  animation: fadeUp 0.4s ease;
+}
+
+.section.active { display: block; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: var(--orange);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(22px, 3.5vw, 30px);
+  color: var(--navy);
+  line-height: 1.3;
+  margin-bottom: 10px;
+}
+
+.section-body {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.8;
+  margin-bottom: 32px;
+}
+
+/* ─── CHOICES ─── */
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.choice:hover {
+  border-color: var(--navy-light);
+  background: #f8f9ff;
+  transform: translateX(3px);
+}
+
+.choice.selected {
+  border-color: var(--orange);
+  background: var(--orange-pale);
+}
+
+.choice-indicator {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.choice.selected .choice-indicator {
+  border-color: var(--orange);
+  background: var(--orange);
+}
+
+.choice.selected .choice-indicator::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: white;
+  border-radius: 50%;
+}
+
+.choice-text {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.choice-score {
+  margin-left: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+/* multi-select */
+.choice.multi .choice-indicator {
+  border-radius: 3px;
+}
+
+/* ─── INPUT FIELDS ─── */
+.input-group {
+  margin-bottom: 20px;
+}
+
+.input-label {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.input-field {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  font-family: 'Noto Serif JP', serif;
+  font-size: 14px;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input-field:focus {
+  border-color: var(--orange);
+}
+
+select.input-field {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7280' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+/* ─── BUTTONS ─── */
+.btn-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.btn {
+  padding: 14px 32px;
+  font-family: 'Noto Serif JP', serif;
+  font-size: 14px;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+  letter-spacing: 0.02em;
+}
+
+.btn-primary {
+  background: var(--orange);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--orange-light);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(232,98,26,0.3);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1.5px solid var(--border);
+}
+
+.btn-secondary:hover {
+  border-color: var(--navy);
+  color: var(--navy);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* ─── BENCHMARK BOX ─── */
+.benchmark {
+  background: var(--navy);
+  padding: 20px 24px;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.benchmark::before {
+  content: '';
+  position: absolute;
+  right: -20px;
+  top: -20px;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, rgba(232,98,26,0.2) 0%, transparent 70%);
+}
+
+.benchmark-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.benchmark-text {
+  font-size: 13px;
+  color: rgba(255,255,255,0.8);
+  line-height: 1.7;
+}
+
+.benchmark-text strong {
+  color: var(--orange);
+}
+
+/* ─── RESULT ─── */
+.result-wrap {
+  display: none;
+  animation: fadeUp 0.5s ease;
+}
+
+.result-wrap.active { display: block; }
+
+.result-header {
+  background: var(--navy);
+  padding: 40px 32px;
+  margin-bottom: 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.result-header::after {
+  content: 'AXD';
+  position: absolute;
+  right: 24px;
+  bottom: -10px;
+  font-family: 'DM Serif Display', serif;
+  font-size: 100px;
+  color: rgba(255,255,255,0.04);
+  font-style: italic;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.result-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 14px;
+  color: var(--orange);
+  margin-bottom: 10px;
+  font-style: italic;
+}
+
+.result-score-wrap {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.result-score-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 72px;
+  color: white;
+  line-height: 1;
+}
+
+.result-score-max {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 18px;
+  color: rgba(255,255,255,0.35);
+  margin-bottom: 12px;
+}
+
+.result-level {
+  display: inline-block;
+  padding: 5px 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  margin-bottom: 16px;
+}
+
+.result-level.critical { background: var(--danger); color: white; }
+.result-level.warning { background: var(--warning); color: white; }
+.result-level.caution { background: #ca8a04; color: white; }
+.result-level.stable { background: var(--safe); color: white; }
+
+.result-summary {
+  font-size: 15px;
+  color: rgba(255,255,255,0.8);
+  line-height: 1.85;
+}
+
+/* ─── RESULT BLOCKS ─── */
+.result-blocks {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.result-block {
+  padding: 24px;
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  position: relative;
+}
+
+.result-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.result-block-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+  letter-spacing: 0.03em;
+}
+
+.score-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.score-bar-bg {
+  flex: 1;
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.score-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 1s ease;
+}
+
+.score-bar-fill.danger { background: var(--danger); }
+.score-bar-fill.warning { background: var(--warning); }
+.score-bar-fill.caution { background: #ca8a04; }
+.score-bar-fill.safe { background: var(--safe); }
+
+.score-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.result-block-body {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+.result-block-body strong {
+  color: var(--text);
+}
+
+/* ─── PRESCRIPTION ─── */
+.prescription {
+  background: var(--navy);
+  padding: 32px;
+  margin-bottom: 32px;
+}
+
+.prescription-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 20px;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+
+.prescription-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 0.1em;
+  margin-bottom: 24px;
+}
+
+.rx-items {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.rx-item {
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+  background: rgba(255,255,255,0.05);
+  border-left: 3px solid var(--orange);
+}
+
+.rx-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 24px;
+  color: var(--orange);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.rx-content {}
+
+.rx-label {
+  font-size: 12px;
+  color: var(--orange);
+  font-family: 'JetBrains Mono', monospace;
+  margin-bottom: 4px;
+  letter-spacing: 0.05em;
+}
+
+.rx-text {
+  font-size: 13px;
+  color: rgba(255,255,255,0.8);
+  line-height: 1.7;
+}
+
+/* ─── CTA ─── */
+.cta-box {
+  border: 2px solid var(--orange);
+  padding: 32px;
+  text-align: center;
+}
+
+.cta-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 22px;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+
+.cta-body {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.8;
+  margin-bottom: 24px;
+}
+
+.cta-btn {
+  display: inline-block;
+  background: var(--orange);
+  color: white;
+  padding: 16px 48px;
+  font-family: 'Noto Serif JP', serif;
+  font-size: 15px;
+  cursor: pointer;
+  border: none;
+  letter-spacing: 0.05em;
+  transition: all 0.2s;
+}
+
+.cta-btn:hover {
+  background: var(--orange-light);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(232,98,26,0.35);
+}
+
+.cta-note {
+  margin-top: 16px;
+  font-size: 12px;
+  color: var(--text-muted);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ─── FOOTER ─── */
+.footer {
+  background: var(--navy);
+  padding: 24px 32px;
+  text-align: center;
+}
+
+.footer-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 0.08em;
+}
+
+/* ─── UTILITY ─── */
+.hidden { display: none !important; }
+.mt-8 { margin-top: 8px; }
+.mt-16 { margin-top: 16px; }
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 28px 0;
+}
+
+.info-callout {
+  background: #f0f4ff;
+  border-left: 3px solid var(--navy-light);
+  padding: 14px 18px;
+  font-size: 13px;
+  color: var(--navy);
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div class="header-badge">AXD — AI Transformation Diagnosis</div>
+    <h1>あなたの事務所は、<br><span>あと何年</span>もちますか。</h1>
+    <div class="header-sub">For 司法書士法人 ／ 実施主体：一般社団法人全国司法書士法人連絡協議会</div>
+    <p class="header-desc">
+      大手法律事務所がAIを武器にし始めた今、小規模司法書士法人に何が起きているか。
+      147法人のデータをもとに、あなたの事務所のAX対応度を診断します。
+    </p>
+  </div>
+  <div class="data-strip">
+    <div class="data-strip-inner">
+      <div class="data-item">
+        <span class="data-num">37%</span>
+        <span class="data-label">がAI侵食を感じている</span>
+      </div>
+      <div class="data-item">
+        <span class="data-num">41%</span>
+        <span class="data-label">がDXを経営課題と認識</span>
+      </div>
+      <div class="data-item">
+        <span class="data-num">33%</span>
+        <span class="data-label">が紹介依存8割超</span>
+      </div>
+      <div class="data-item">
+        <span class="data-num">147</span>
+        <span class="data-label">件回収 / 全国1,300法人対象</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main" id="diagnosisArea">
+
+  <!-- PROGRESS -->
+  <div class="progress-bar" id="progressBar">
+    <div class="progress-step active" id="step-0"></div>
+    <div class="progress-step" id="step-1"></div>
+    <div class="progress-step" id="step-2"></div>
+    <div class="progress-step" id="step-3"></div>
+    <div class="progress-step" id="step-4"></div>
+    <div class="progress-step" id="step-5"></div>
+  </div>
+
+  <!-- Q0: 基本情報 -->
+  <div class="section active" id="q0">
+    <div class="section-label">Step 01 / 06 — 基本情報</div>
+    <div class="section-title">まず、貴法人の概要を<br>教えてください。</div>
+    <p class="section-body">本診断は一般社団法人全国司法書士法人連絡協議会が実施しています。回答内容は診断精度の向上のみに使用します。個人・法人が特定される形での公表は一切行いません。</p>
+
+    <div class="input-group">
+      <label class="input-label">資格者数（司法書士）</label>
+      <select class="input-field" id="q0_size">
+        <option value="">選択してください</option>
+        <option value="1">1名</option>
+        <option value="2">2〜3名</option>
+        <option value="3">4〜5名</option>
+        <option value="4">6〜10名</option>
+        <option value="5">11〜20名</option>
+        <option value="6">21名以上</option>
+      </select>
+    </div>
+
+    <div class="input-group">
+      <label class="input-label">直近1年間の概算年間売上</label>
+      <select class="input-field" id="q0_revenue">
+        <option value="">選択してください</option>
+        <option value="1">3,000万円未満</option>
+        <option value="2">3,000〜5,000万円</option>
+        <option value="3">5,000万〜1億円</option>
+        <option value="4">1〜3億円</option>
+        <option value="5">3〜5億円</option>
+        <option value="6">5億円以上</option>
+      </select>
+    </div>
+
+    <div class="input-group">
+      <label class="input-label">主要業務（売上構成比最大）</label>
+      <select class="input-field" id="q0_main">
+        <option value="">選択してください</option>
+        <option value="real">不動産登記</option>
+        <option value="inheritance">相続・遺言</option>
+        <option value="commercial">商業登記</option>
+        <option value="trust">民事信託</option>
+        <option value="guardian">終活・後見・死後事務</option>
+        <option value="corporate">企業法務・顧問</option>
+        <option value="debt">債務整理</option>
+        <option value="other">その他</option>
+      </select>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="nextSection(0)" id="btn0">次へ</button>
+    </div>
+  </div>
+
+  <!-- Q1: 収益構造 -->
+  <div class="section" id="q1">
+    <div class="section-label">Step 02 / 06 — 収益構造の脆弱性</div>
+    <div class="section-title">紹介依存度と<br>収益変化を確認します。</div>
+
+    <div class="benchmark">
+      <div class="benchmark-label">法人協調査データ（全国1,300法人対象・147件回収・2026年）</div>
+      <div class="benchmark-text">
+        紹介依存度80%以上の法人が<strong>33%</strong>。<br>
+        そのうち主要紹介元からの紹介量が「横ばいまたは減少」は<strong>47%</strong>。<br>
+        紹介構造が崩れ始めているのに、手が打てていない。
+      </div>
+    </div>
+
+    <p class="section-body">紹介案件が売上に占める割合を教えてください。</p>
+    <div class="choices" id="q1a">
+      <div class="choice" data-q="q1a" data-score="0" onclick="selectChoice(this)">
+        <div class="choice-indicator"></div>
+        <div class="choice-text">20%未満（エンド直接が中心）</div>
+        <div class="choice-score">低リスク</div>
+      </div>
+      <div class="choice" data-q="q1a" data-score="1" onclick="selectChoice(this)">
+        <div class="choice-indicator"></div>
+        <div class="choice-text">20〜40%</div>
+        <div class="choice-score">やや低リスク</div>
+      </div>
+      <div class="choice" data-q="q1a" data-score="2" onclick="selectChoice(this)">
+        <div class="choice-indicator"></div>
+        <div class="choice-text">40〜60%</div>
+        <div class="choice-score">中リスク</div>
+      </div>
+      <div class="choice" data-q="q1a" data-score="3" onclick="selectChoice(this)">
+        <div class="choice-indicator"></div>
+        <div class="choice-text">60〜80%</div>
+        <div class="choice-score">高リスク</div>
+      </div>
+      <div class="choice" data-q="q1a" data-score="4" onclick="selectChoice(this)">
+        <div class="choice-indicator"></div>
+        <div class="choice-text">80%以上（紹介元なしでは成り立たない）</div>
+        <div class="choice-score">最高リスク</div>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <p class="section-body">主要紹介元からの紹介量は3年前と比べてどう変化しましたか。</p>
+    <div class="choices" id="q1b">
+      <div class="choice" data-q="q1b" data-score="0" onclick="selectChoice(this)">
+        <div class="choice-indicator"></div>
+        <div class="choice-text">増加している</div>
+      </div>
+      <div class="choice" data-q="q1b" data-score="2" onclick="selectChoice(this)">
+        <div class="choice-indicator"></div>
+        <div class="choice-text">横ばい</div>
+      </div>
+      <div class="choice" data-q="q1b" data-score="3" onclick="selectChoice(this)">
+        <div class="choice-indicator"></div>
+        <div class="choice-text">減少している</div>
+      </div>
+      <div class="choice" data-q="q1b" data-score="0" onclick="selectChoice(this)">
+        <div class="choice-indicator"></div>
+        <div class="choice-text">紹介依存がない</div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="prevSection(1)">戻る</button>
+      <button class="btn btn-primary" onclick="nextSection(1)" id="btn1">次へ</button>
+    </div>
+  </div>
+
+  <!-- Q2: 価格主導権 -->
+  <div class="section" id="q2">
+    <div class="section-label">Step 03 / 06 — 価格主導権</div>
+    <div class="section-title">報酬をあなたが<br>決めていますか。</div>
+
+    <div class="benchmark">
+      <div class="benchmark-label">法人協調査データ（全国1,300法人対象・147件回収・2026年）</div>
+      <div class="benchmark-text">
+        値上げが難しい理由の第1位は「<strong>業界慣習・相場への同調</strong>」（35件）。<br>
+        外部から強制されているのではなく、自分たちで価格を縛っている構造。
+      </div>
+    </div>
+
+    <p class="section-body">報酬額を決める際、実態として誰が主導していますか。</p>
+    <div class="choices" id="q2a">
+      <div class="choice" data-q="q2a" data-score="0" onclick="selectChoice(this)">
+        <div class="choice-indicator"></div>
+        <div class="choice-text">自社提示額がほぼそのまま通る</div>
+        <div class="choice-score">低リスク</div>
+      </div>
+      <div class="choice" data-q="q2a" data-score="2" onclick="selectChoice(this)">
+        <div class="choice-indicator"></div>
+        <div class="choice-text">業務によって異なる</div>
+        <div class="choice-score">中リスク</div>
+      </div>
+      <div class="choice" data-q="q2a" data-score="3" onclick="selectChoice(this)">
+        <div class="choice-indicator"></div>
+        <div class="choice-text">紹介元・顧客の意向に近い形になることが多い</div>
+        <div class="choice-score">高リスク</div>
+      </div>
+      <div class="choice" data-q="q2a" data-score="4" onclick="selectChoice(this)">
+        <div class="choice-indicator"></div>
+        <div class="choice-text">交渉になることが多く、折れることが多い</div>
+        <div class="choice-score">最高リスク</div>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <p class="section-body">過去5年間で報酬単価の値上げを行いましたか。</p>
+    <div class="choices" id="q2b">
+      <div class="choice" data-q="q2b" data-score="0" onclick="selectChoice(this)">
+        <div class="choice-indicator"></div>
+        <div class="choice-text">20%以上値上げした</div>
+      </div>
+      <div class="choice" data-q="q2b" data-score="1" onclick="selectChoice(this)">
+        <div class="choice-indicator"></div>
+        <div class="choice-text">10〜20%値上げした</div>
+      </div>
+      <div class="choice" data-q="q2b" data-score="2" onclick="selectChoice(this)">
+        <div class="choice-indicator"></div>
+        <div class="choice-text">5〜10%値上げした</div>
+      </div>
+      <div class="choice" data-q="q2b" data-score="2" onclick="selectChoice(this)">
+        <div class="choice-indicator"></div>
+        <div class="choice-text">一部業務のみ値上げした</div>
+      </div>
+      <div class="choice" data-q="q2b" data-score="3" onclick="selectChoice(this)">
+        <div class="choice-indicator"></div>
+        <div class="choice-text">ほとんど値上げできていない（5%未満）</div>
+      </div>
+      <div class="choice" data-q="q2b" data-score="4" onclick="selectChoice(this)">
+        <div class="choice-indicator"></div>
+        <div class="choice-text">値上げを試みたことがない</div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="prevSection(2)">戻る</button>
+      <button class="btn btn-primary" onclick="nextSection(2)" id="btn2">次へ</button>
+    </div>
+  </div>
+
+  <!-- Q3: AI・テック対応 -->
+  <div class="section" id="q3">
+    <div class="section-label">Step 04 / 06 — AI対応度</div>
+    <div class="section-title">AIとテクノロジーへの<br>対応状況を確認します。</div>
+
+    <div class="benchmark">
+      <div class="benchmark-label">外部データ × 法人協調査（2026年）</div>
+      <div class="benchmark-text">
+        米国：Harvey AI導入により大手法律事務所の定型業務工数が<strong>最大70%削減</strong>。若手・パラリーガルの採用が急減。<br>
+        日本：大手弁護士事務所が追随中。司法書士業界の猶予は<strong>2〜3年</strong>。<br>
+        法人協調査では41%がDXを課題と認識——しかし認識と行動の間に大きな差がある。
+      </div>
+    </div>
+
+    <p class="section-body">AIツール（ChatGPT・Claude等）を業務でどの程度活用していますか。</p>
+    <div class="choices" id="q3a">
+      <div class="choice" data-q="q3a" data-score="0" onclick="selectChoice(this)">
+        <div class="choice-indicator"></div>
+        <div class="choice-text">組織全体で体系的に活用している</div>
+        <div class="choice-score">先進</div>
+      </div>
+      <div class="choice" data-q="q3a" data-score="2" onclick="selectChoice(this)">
+        <div class="choice-indicator"></div>
+        <div class="choice-text">一部スタッフが個人で活用している</div>
+        <div class="choice-score">途上</div>
+      </div>
+      <div class="choice" data-q="q3a" data-score="3" onclick="selectChoice(this)">
+        <div class="choice-indicator"></div>
+        <div class="choice-text">試したことはあるが定着していない</div>
+        <div class="choice-score">停滞</div>
+      </div>
+      <div class="choice" data-q="q3a" data-score="4" onclick="selectChoice(this)">
+        <div class="choice-indicator"></div>
+        <div class="choice-text">ほとんど活用していない</div>
+        <div class="choice-score">未着手</div>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <p class="section-body">業務プロセスのデジタル化・自動化はどの程度進んでいますか。</p>
+    <div class="choices" id="q3b">
+      <div class="choice" data-q="q3b" data-score="0" onclick="selectChoice(this)">
+        <div class="choice-indicator"></div>
+        <div class="choice-text">受付〜納品まで体系的に整備されている</div>
+      </div>
+      <div class="choice" data-q="q3b" data-score="1" onclick="selectChoice(this)">
+        <div class="choice-indicator"></div>
+        <div class="choice-text">一部工程は自動化・標準化できている</div>
+      </div>
+      <div class="choice" data-q="q3b" data-score="3" onclick="selectChoice(this)">
+        <div class="choice-indicator"></div>
+        <div class="choice-text">業務ソフトは使っているが自動化は限定的</div>
+      </div>
+      <div class="choice" data-q="q3b" data-score="4" onclick="selectChoice(this)">
+        <div class="choice-indicator"></div>
+        <div class="choice-text">ほぼ手作業・属人的な業務が多い</div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="prevSection(3)">戻る</button>
+      <button class="btn btn-primary" onclick="nextSection(3)" id="btn3">次へ</button>
+    </div>
+  </div>
+
+  <!-- Q4: 組織・スケール -->
+  <div class="section" id="q4">
+    <div class="section-label">Step 05 / 06 — 組織のスケール可能性</div>
+    <div class="section-title">事業は、あなた個人に<br>依存していますか。</div>
+
+    <div class="info-callout">
+      「時間×単価」の上限が司法書士業の構造的な天井です。この天井を突破するには、属人依存からの脱却が不可欠です。
+    </div>
+
+    <p class="section-body">「あなた（代表）がいないと回らない業務」はどの程度ありますか。</p>
+    <div class="choices" id="q4a">
+      <div class="choice" data-q="q4a" data-score="0" onclick="selectChoice(this)">
+        <div class="choice-indicator"></div>
+        <div class="choice-text">経営判断以外はほぼ委譲できている</div>
+        <div class="choice-score">低リスク</div>
+      </div>
+      <div class="choice" data-q="q4a" data-score="2" onclick="selectChoice(this)">
+        <div class="choice-indicator"></div>
+        <div class="choice-text">一部の高難度案件は自分でなければならない</div>
+        <div class="choice-score">中リスク</div>
+      </div>
+      <div class="choice" data-q="q4a" data-score="3" onclick="selectChoice(this)">
+        <div class="choice-indicator"></div>
+        <div class="choice-text">営業・品質管理の多くが自分に集中している</div>
+        <div class="choice-score">高リスク</div>
+      </div>
+      <div class="choice" data-q="q4a" data-score="4" onclick="selectChoice(this)">
+        <div class="choice-indicator"></div>
+        <div class="choice-text">自分が抜けると業務が回らない</div>
+        <div class="choice-score">最高リスク</div>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <p class="section-body">業務マニュアル・標準化の整備状況は？</p>
+    <div class="choices" id="q4b">
+      <div class="choice" data-q="q4b" data-score="0" onclick="selectChoice(this)">
+        <div class="choice-indicator"></div>
+        <div class="choice-text">主要業務のマニュアルが整備・運用されている</div>
+      </div>
+      <div class="choice" data-q="q4b" data-score="2" onclick="selectChoice(this)">
+        <div class="choice-indicator"></div>
+        <div class="choice-text">一部業務のマニュアルはあるが不完全</div>
+      </div>
+      <div class="choice" data-q="q4b" data-score="3" onclick="selectChoice(this)">
+        <div class="choice-indicator"></div>
+        <div class="choice-text">マニュアルはあるが形骸化している</div>
+      </div>
+      <div class="choice" data-q="q4b" data-score="4" onclick="selectChoice(this)">
+        <div class="choice-indicator"></div>
+        <div class="choice-text">マニュアルがほぼない（口頭・経験伝承）</div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="prevSection(4)">戻る</button>
+      <button class="btn btn-primary" onclick="nextSection(4)" id="btn4">次へ</button>
+    </div>
+  </div>
+
+  <!-- Q5: 将来認識 -->
+  <div class="section" id="q5">
+    <div class="section-label">Step 06 / 06 — 変革への意志</div>
+    <div class="section-title">あなたは変わろうと<br>していますか。</div>
+
+    <p class="section-body">「持続可能なビジネスモデルへの移行」に最も近いのはどれですか。</p>
+    <div class="choices" id="q5a">
+      <div class="choice" data-q="q5a" data-score="0" onclick="selectChoice(this)">
+        <div class="choice-indicator"></div>
+        <div class="choice-text">すでに移行に向けて具体的に動いている</div>
+        <div class="choice-score">先進</div>
+      </div>
+      <div class="choice" data-q="q5a" data-score="1" onclick="selectChoice(this)">
+        <div class="choice-indicator"></div>
+        <div class="choice-text">必要性を感じており、着手を検討している</div>
+        <div class="choice-score">準備中</div>
+      </div>
+      <div class="choice" data-q="q5a" data-score="3" onclick="selectChoice(this)">
+        <div class="choice-indicator"></div>
+        <div class="choice-text">なんとなく必要と思うが手が動いていない</div>
+        <div class="choice-score">停滞</div>
+      </div>
+      <div class="choice" data-q="q5a" data-score="4" onclick="selectChoice(this)">
+        <div class="choice-indicator"></div>
+        <div class="choice-text">今のままで当分は大丈夫と思っている</div>
+        <div class="choice-score">危険</div>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <p class="section-body">今後3年間で最も強化したい領域を教えてください（最も優先するもの1つ）。</p>
+    <div class="choices" id="q5b">
+      <div class="choice" data-q="q5b" data-score="0" onclick="selectChoice(this)">
+        <div class="choice-indicator"></div>
+        <div class="choice-text">業務効率化・AI活用</div>
+      </div>
+      <div class="choice" data-q="q5b" data-score="1" onclick="selectChoice(this)">
+        <div class="choice-indicator"></div>
+        <div class="choice-text">新領域への参入（信託・後見・コンサル等）</div>
+      </div>
+      <div class="choice" data-q="q5b" data-score="1" onclick="selectChoice(this)">
+        <div class="choice-indicator"></div>
+        <div class="choice-text">直接集客・マーケティング強化</div>
+      </div>
+      <div class="choice" data-q="q5b" data-score="2" onclick="selectChoice(this)">
+        <div class="choice-indicator"></div>
+        <div class="choice-text">人材採用・育成</div>
+      </div>
+      <div class="choice" data-q="q5b" data-score="3" onclick="selectChoice(this)">
+        <div class="choice-indicator"></div>
+        <div class="choice-text">既存紹介元との関係維持・強化</div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="prevSection(5)">戻る</button>
+      <button class="btn btn-primary" onclick="showResult()">診断結果を見る</button>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<!-- RESULT -->
+<div class="main" id="resultArea" style="display:none;">
+
+  <div class="result-header" id="resultHeader">
+    <div class="result-title">AXD診断結果</div>
+    <div class="result-score-wrap">
+      <div class="result-score-num" id="resultScore">0</div>
+      <div class="result-score-max">/ 100</div>
+    </div>
+    <div class="result-level" id="resultLevel">—</div>
+    <p class="result-summary" id="resultSummary"></p>
+  </div>
+
+  <div class="result-blocks" id="resultBlocks"></div>
+
+  <div class="prescription" id="resultPrescription"></div>
+
+  <div class="cta-box">
+    <div class="cta-title">次のステップへ</div>
+    <p class="cta-body">
+      診断結果をもとに、リーガルマネジメント名南が<br>
+      貴法人のAX移行を個別にサポートします。<br>
+      まずは無料の個別相談から。
+    </p>
+    <button class="cta-btn" onclick="alert('個別相談のお申し込みありがとうございます。\n担当者よりご連絡いたします。')">
+      無料個別相談を申し込む
+    </button>
+    <div class="cta-note">* 相談は60分・完全無料。セールスなしの診断フィードバックです。</div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="footer-text">AXD — AI Transformation Diagnosis ／ リーガルマネジメント名南 ／ 2026</div>
+</div>
+
+<script>
+// ─── STATE ───
+const answers = {};
+let currentSection = 0;
+const totalSections = 6;
+
+// ─── CHOICE SELECTION ───
+function selectChoice(el) {
+  const q = el.dataset.q;
+  // single select
+  document.querySelectorAll(`[data-q="${q}"]`).forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  answers[q] = parseInt(el.dataset.score);
+}
+
+// ─── NAVIGATION ───
+function nextSection(from) {
+  // validate
+  const required = getSectionRequired(from);
+  for (const q of required) {
+    if (answers[q] === undefined) {
+      alert('すべての項目にお答えください。');
+      return;
+    }
+  }
+  currentSection = from + 1;
+  updateProgress();
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(`q${currentSection}`).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function prevSection(from) {
+  currentSection = from - 1;
+  updateProgress();
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(`q${currentSection}`).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function getSectionRequired(section) {
+  const map = {
+    0: ['q0_size_v', 'q0_revenue_v', 'q0_main_v'],  // handled separately
+    1: ['q1a', 'q1b'],
+    2: ['q2a', 'q2b'],
+    3: ['q3a', 'q3b'],
+    4: ['q4a', 'q4b'],
+    5: ['q5a', 'q5b'],
+  };
+  if (section === 0) {
+    const size = document.getElementById('q0_size').value;
+    const rev = document.getElementById('q0_revenue').value;
+    const main = document.getElementById('q0_main').value;
+    if (!size || !rev || !main) return ['__basic__'];
+    answers.size = size;
+    answers.revenue = rev;
+    answers.main = main;
+    return [];
+  }
+  return map[section] || [];
+}
+
+function updateProgress() {
+  for (let i = 0; i < totalSections; i++) {
+    const el = document.getElementById(`step-${i}`);
+    if (i < currentSection) { el.className = 'progress-step done'; }
+    else if (i === currentSection) { el.className = 'progress-step active'; }
+    else { el.className = 'progress-step'; }
+  }
+}
+
+// ─── RESULT ───
+function showResult() {
+  // validate last section
+  if (answers['q5a'] === undefined || answers['q5b'] === undefined) {
+    alert('すべての項目にお答えください。');
+    return;
+  }
+
+  // Calculate score
+  const scoreKeys = ['q1a','q1b','q2a','q2b','q3a','q3b','q4a','q4b','q5a','q5b'];
+  const maxPossible = 4+3+4+4+4+4+4+4+4+3; // sum of max scores
+  let raw = 0;
+  for (const k of scoreKeys) {
+    raw += (answers[k] || 0);
+  }
+  // normalize to 100 (higher = more risk)
+  const riskScore = Math.round((raw / maxPossible) * 100);
+
+  // Level
+  let level, levelClass, summary, summaryColor;
+  if (riskScore >= 70) {
+    level = 'CRITICAL — 緊急対応が必要';
+    levelClass = 'critical';
+    summary = '現在の事業モデルは構造的な危機に直面しています。紹介依存・属人依存・AI未対応が重なり、3〜5年以内に大きな収益減が見込まれます。今すぐ変革の第一歩を踏み出すことが不可欠です。';
+  } else if (riskScore >= 50) {
+    level = 'WARNING — 変革が急務';
+    levelClass = 'warning';
+    summary = '複数のリスク要因が重なっており、現状維持では持続が難しい状態です。特に収益構造とAI対応において、早急な取り組みが求められます。';
+  } else if (riskScore >= 30) {
+    level = 'CAUTION — 要注意';
+    levelClass = 'caution';
+    summary = '一部のリスクは認識・対処できていますが、AI変革の波に乗り遅れている部分があります。先手を打った変革が競合との差別化につながります。';
+  } else {
+    level = 'STABLE — 変革の先端にいます';
+    levelClass = 'stable';
+    summary = '業界の中でも変革対応が進んでいる法人です。さらなるスケールアップのために、プロダクト化・チャネル拡大へのステップを検討しましょう。';
+  }
+
+  document.getElementById('resultScore').textContent = riskScore;
+  document.getElementById('resultLevel').textContent = level;
+  document.getElementById('resultLevel').className = `result-level ${levelClass}`;
+  document.getElementById('resultSummary').textContent = summary;
+
+  // Block analysis
+  const blocks = buildBlocks();
+  document.getElementById('resultBlocks').innerHTML = blocks;
+
+  // Prescription
+  document.getElementById('resultPrescription').innerHTML = buildPrescription(riskScore);
+
+  // Show result
+  document.getElementById('diagnosisArea').style.display = 'none';
+  document.getElementById('resultArea').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Animate bars
+  setTimeout(() => {
+    document.querySelectorAll('.score-bar-fill').forEach(el => {
+      el.style.width = el.dataset.width + '%';
+    });
+  }, 200);
+}
+
+function buildBlocks() {
+  const blocks = [
+    {
+      title: '収益構造リスク',
+      scoreRaw: (answers['q1a'] || 0) + (answers['q1b'] || 0),
+      maxRaw: 7,
+      items: [
+        { label: '紹介依存度', level: scoreToLabel(answers['q1a'], 4) },
+        { label: '紹介量の変化', level: scoreToLabel(answers['q1b'], 3) },
+      ],
+      insight: buildInsight_revenue(),
+    },
+    {
+      title: '価格主導権リスク',
+      scoreRaw: (answers['q2a'] || 0) + (answers['q2b'] || 0),
+      maxRaw: 8,
+      items: [
+        { label: '報酬決定の主導権', level: scoreToLabel(answers['q2a'], 4) },
+        { label: '値上げ実施状況', level: scoreToLabel(answers['q2b'], 4) },
+      ],
+      insight: buildInsight_price(),
+    },
+    {
+      title: 'AI対応度リスク',
+      scoreRaw: (answers['q3a'] || 0) + (answers['q3b'] || 0),
+      maxRaw: 8,
+      items: [
+        { label: 'AIツール活用度', level: scoreToLabel(answers['q3a'], 4) },
+        { label: '業務デジタル化', level: scoreToLabel(answers['q3b'], 4) },
+      ],
+      insight: buildInsight_ai(),
+    },
+    {
+      title: '組織スケールリスク',
+      scoreRaw: (answers['q4a'] || 0) + (answers['q4b'] || 0),
+      maxRaw: 8,
+      items: [
+        { label: '代表依存度', level: scoreToLabel(answers['q4a'], 4) },
+        { label: 'マニュアル整備', level: scoreToLabel(answers['q4b'], 4) },
+      ],
+      insight: buildInsight_scale(),
+    },
+  ];
+
+  return blocks.map(b => {
+    const pct = Math.round((b.scoreRaw / b.maxRaw) * 100);
+    const barClass = pct >= 70 ? 'danger' : pct >= 50 ? 'warning' : pct >= 30 ? 'caution' : 'safe';
+    return `
+    <div class="result-block">
+      <div class="result-block-header">
+        <div class="result-block-title">${b.title}</div>
+        <div class="score-label">${pct}%</div>
+      </div>
+      <div class="score-bar-wrap">
+        <div class="score-bar-bg">
+          <div class="score-bar-fill ${barClass}" data-width="${pct}" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="result-block-body">${b.insight}</div>
+    </div>`;
+  }).join('');
+}
+
+function scoreToLabel(score, max) {
+  const pct = score / max;
+  if (pct === 0) return '低リスク';
+  if (pct <= 0.33) return 'やや低リスク';
+  if (pct <= 0.66) return '中〜高リスク';
+  return '高リスク';
+}
+
+function buildInsight_revenue() {
+  const dep = answers['q1a'] || 0;
+  const trend = answers['q1b'] || 0;
+  if (dep >= 3 && trend >= 2) return '<strong>二重の危機。</strong>紹介依存が高く、その紹介量も伸び悩んでいます。業界データでは、このパターンの法人は3〜5年以内に収益の大幅減が見込まれます。直接集客の仕組みが急務です。';
+  if (dep >= 3) return '紹介依存度が高い状態です。紹介元の方針変更や市場変化一つで収益が大きく揺らぐ構造です。';
+  if (trend >= 2) return '紹介量が伸び悩んでいます。依存度が低くても、この傾向は早期に手を打つべきシグナルです。';
+  return '収益構造のリスクは現時点では低い水準です。この状態を維持しつつ、さらなる多角化を検討しましょう。';
+}
+
+function buildInsight_price() {
+  const power = answers['q2a'] || 0;
+  const hike = answers['q2b'] || 0;
+  if (power >= 3 && hike >= 3) return '<strong>価格主導権を失っています。</strong>相手の言い値に近い形での受任が続き、値上げもできていない。これは「怖れへの税金」を払い続けている状態です。';
+  if (hike >= 3) return '値上げへの踏み出しができていません。業界全体が人件費・コスト増に直面している今、この停滞は実質的な収益減を意味します。';
+  return '価格主導権は一定程度確保できています。さらなる単価向上に向けた設計を考えましょう。';
+}
+
+function buildInsight_ai() {
+  const ai = answers['q3a'] || 0;
+  const dx = answers['q3b'] || 0;
+  if (ai >= 3 && dx >= 3) return '<strong>AI対応が最も遅れているゾーンです。</strong>大手法律事務所がAIを本格導入し始めた今、この差はすでに競争上の格差になっています。業界データでは41%の法人がDXを課題と認識しながら、動けていません。';
+  if (ai >= 3) return 'AIツールの活用が進んでいません。まずは特定業務への試験的導入から始めることを推奨します。';
+  if (dx >= 3) return 'AIは活用しているものの、業務プロセス全体のデジタル化が遅れています。自動化できる工程の洗い出しが有効です。';
+  return 'AI対応は進んでいます。組織全体への展開と、さらなるプロダクト化へのステップが次のテーマです。';
+}
+
+function buildInsight_scale() {
+  const dep = answers['q4a'] || 0;
+  const manual = answers['q4b'] || 0;
+  if (dep >= 3 && manual >= 3) return '<strong>事業が代表に集中しています。</strong>代表が倒れれば業務が止まる構造。スケールの天井はあなた自身です。マニュアル整備と権限委譲が最優先課題です。';
+  if (dep >= 3) return '代表依存度が高い状態です。マニュアルや仕組みで業務を移譲できる体制づくりが急務です。';
+  if (manual >= 3) return 'マニュアル整備が不十分です。口頭・経験伝承型の組織は採用コストが高く、品質が安定しません。';
+  return '組織としての仕組みが整っています。次のスケールに向けてプロダクト化・横展開を検討しましょう。';
+}
+
+function buildPrescription(score) {
+  let rxItems = '';
+
+  if ((answers['q1a'] || 0) >= 3 || (answers['q1b'] || 0) >= 2) {
+    rxItems += rxItem('01', '直接集客チャネルの構築', 'WEB・セミナー・SNSによるエンド直接接点の設計。紹介依存を20%以下に引き下げるロードマップ策定。');
+  }
+  if ((answers['q3a'] || 0) >= 2) {
+    rxItems += rxItem('02', 'AI活用ロードマップの策定', '大手法律事務所が導入中のAIツールを小規模事務所向けに翻訳。まず1業務のAI化から着手する90日プランの設計。');
+  }
+  if ((answers['q4a'] || 0) >= 3 || (answers['q4b'] || 0) >= 3) {
+    rxItems += rxItem('03', '業務標準化・権限委譲設計', 'スキルマップと業務マニュアルの整備。代表が抜けても回る組織構造への移行プログラム。');
+  }
+  if ((answers['q2a'] || 0) >= 2 || (answers['q2b'] || 0) >= 2) {
+    rxItems += rxItem('04', '報酬設計の見直し', '価値に見合った報酬設定と値上げ実行の支援。交渉トークと価格提示フレームの設計。');
+  }
+  if (!rxItems) {
+    rxItems += rxItem('01', 'スケールアップ設計', '現在の強みをさらにプロダクト化・横展開するための事業設計支援。業界内での競争優位をさらに強固にします。');
+  }
+
+  return `
+  <div class="prescription-title">処方箋</div>
+  <div class="prescription-sub">PRESCRIPTION — 実行支援：リーガルマネジメント名南</div>
+  <div class="rx-items">${rxItems}</div>`;
+}
+
+function rxItem(num, label, text) {
+  return `
+  <div class="rx-item">
+    <div class="rx-num">${num}</div>
+    <div class="rx-content">
+      <div class="rx-label">${label}</div>
+      <div class="rx-text">${text}</div>
+    </div>
+  </div>`;
+}
+</script>
+</body>
+</html>
